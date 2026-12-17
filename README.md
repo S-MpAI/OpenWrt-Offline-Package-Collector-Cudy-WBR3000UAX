@@ -8,68 +8,66 @@
   <img src="https://img.shields.io/badge/OpenWrt-25.12.6-blue?style=flat-square" alt="OpenWrt">
   <img src="https://img.shields.io/badge/Arch-aarch64__cortex--a53-green?style=flat-square" alt="Arch">
   <img src="https://img.shields.io/badge/Target-mediatek%2Ffilogic-orange?style=flat-square" alt="Target">
+  <img src="https://img.shields.io/badge/PowerShell-5.1%2B-blueviolet?style=flat-square" alt="PowerShell">
   <img src="https://img.shields.io/badge/Python-3.8%2B-yellow?style=flat-square" alt="Python">
   <img src="https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square" alt="License">
 </p>
 
 </div>
 
----
+<hr>
 
-## 📋 Оглавление
+<h2 id="toc">📋 Оглавление</h2>
 
 <ul>
-  <li><a href="#-о-проекте">О проекте</a></li>
-  <li><a href="#-требования">Требования</a></li>
-  <li><a href="#-быстрый-старт">Быстрый старт</a></li>
-  <li><a href="#-что-собирается">Что собирается</a></li>
-  <li><a href="#-ручные-пакеты">Ручные пакеты</a></li>
-  <li><a href="#-установка-на-роутер">Установка на роутер</a></li>
-  <li><a href="#-важные-особенности">Важные особенности</a></li>
-  <li><a href="#-структура-проекта">Структура проекта</a></li>
-  <li><a href="#-troubleshooting">Troubleshooting</a></li>
-  <li><a href="#-полезные-ссылки">Полезные ссылки</a></li>
-  <li><a href="#-лицензия">Лицензия</a></li>
+  <li><a href="#about">О проекте</a></li>
+  <li><a href="#req">Требования</a></li>
+  <li><a href="#start">Быстрый старт</a></li>
+  <li><a href="#collect">Что собирается</a></li>
+  <li><a href="#manual">Ручные пакеты</a></li>
+  <li><a href="#install">Установка на роутер</a></li>
+  <li><a href="#verify">Проверка после установки</a></li>
+  <li><a href="#notes">Важные особенности</a></li>
+  <li><a href="#tree">Структура проекта</a></li>
+  <li><a href="#trouble">Troubleshooting</a></li>
+  <li><a href="#links">Полезные ссылки</a></li>
+  <li><a href="#license">Лицензия</a></li>
 </ul>
 
----
+<hr>
 
-<h2 id="-о-проекте">📖 О проекте</h2>
+<h2 id="about">📖 О проекте</h2>
 
-<p>
-Скрипт <code>openwrt_deps.py</code> автоматически собирает все <code>.apk</code>-пакеты
-OpenWrt <strong>25.12.6</strong> (архитектура <code>aarch64_cortex-a53</code>,
-платформа <code>mediatek/filogic</code>), необходимые для работы USB-модема
-<strong>ZTE</strong> (VID:PID <code>19d2:0536</code>) и приложения
-<code>luci-app-5gmodem</code> на роутере <strong>Cudy WBR3000UAX v1</strong>.
-</p>
+<p>Скрипты <code>openwrt_deps.ps1</code> (PowerShell) и <code>openwrt_deps.py</code> (Python) автоматически собирают все <code>.apk</code>-пакеты OpenWrt <strong>25.12.6</strong> для архитектуры <code>aarch64_cortex-a53</code> (платформа <code>mediatek/filogic</code>), необходимые для работы USB-модема <strong>ZTE</strong> (<code>19d2:0536</code>) и <code>luci-app-5gmodem</code> на роутере <strong>Cudy WBR3000UAX v1</strong>.</p>
 
-<p>
-Запускается на компьютере с интернетом. Результат — папка
-<code>openwrt-packages/</code>, которую нужно скопировать на роутер и
-установить без доступа к сети.
-</p>
+<p>Запускается на компьютере с интернетом. Результат — папка <code>openwrt-packages/</code>, которую нужно скопировать на роутер и установить без доступа к сети.</p>
 
 <blockquote>
-<p>💡 <strong>Зачем это нужно.</strong> На роутере нет интернета (он сам раздаёт его
-через USB-модем). <code>apk</code> с флагом <code>--network=no</code> не умеет
-разрешать зависимости между локальными файлами, поэтому все пакеты нужно
-скачать заранее на компьютере и установить в правильном порядке.</p>
+<p>💡 <strong>Зачем это нужно.</strong> На роутере нет интернета (он сам раздаёт его через USB-модем). <code>apk</code> с флагом <code>--network=no</code> не умеет разрешать зависимости между локальными файлами, поэтому все пакеты нужно скачать заранее на компьютере и установить в правильном порядке.</p>
 </blockquote>
 
----
+<hr>
 
-<h2 id="-требования">📋 Требования</h2>
+<h2 id="req">📋 Требования</h2>
 
 <table>
 <thead>
-<tr><th>Компонент</th><th>Минимум</th><th>Примечание</th></tr>
+<tr>
+  <th>Компонент</th>
+  <th>Минимум</th>
+  <th>Примечание</th>
+</tr>
 </thead>
 <tbody>
 <tr>
-  <td><strong>Python</strong></td>
+  <td><strong>PowerShell</strong></td>
+  <td>5.1+</td>
+  <td>Встроен в Windows 10/11</td>
+</tr>
+<tr>
+  <td><strong>Python</strong> (опционально)</td>
   <td>3.8+</td>
-  <td>Проверено на 3.14</td>
+  <td>Если используете <code>openwrt_deps.py</code></td>
 </tr>
 <tr>
   <td><strong>Интернет</strong></td>
@@ -89,64 +87,70 @@ OpenWrt <strong>25.12.6</strong> (архитектура <code>aarch64_cortex-a5
 </tbody>
 </table>
 
----
+<hr>
 
-<h2 id="-быстрый-старт">🚀 Быстрый старт</h2>
+<h2 id="start">🚀 Быстрый старт</h2>
 
-<pre><code># 1. Перейти в папку со скриптом
-cd C:\Users\User\Downloads\CudyFlasher_v1.0
+<h3>Вариант 1: удалённый запуск через PowerShell (рекомендуется)</h3>
 
-# 2. Запустить
+<p>Выполните в PowerShell на компьютере с интернетом:</p>
+
+<pre><code>irm https://raw.githubusercontent.com/S-MpAI/OpenWrt-Offline-Package-Collector-Cudy-WBR3000UAX/main/openwrt_deps.ps1 | iex
+</code></pre>
+
+<p>Скрипт сам скачает индексы, соберёт пакеты и создаст папку <code>openwrt-packages/</code> в текущем каталоге.</p>
+
+<h3>Вариант 2: клонировать репозиторий и запустить локально</h3>
+
+<pre><code>git clone https://github.com/S-MpAI/OpenWrt-Offline-Package-Collector-Cudy-WBR3000UAX.git
+cd OpenWrt-Offline-Package-Collector-Cudy-WBR3000UAX
+powershell -ExecutionPolicy Bypass -File .\openwrt_deps.ps1
+</code></pre>
+
+<h3>Вариант 3: запуск Python-версии</h3>
+
+<pre><code>cd C:\Users\User\Downloads\CudyFlasher_v1.0
 python openwrt_deps.py
 </code></pre>
 
-<p>На Windows, если <code>python</code> не в PATH:</p>
+<p>Если <code>python</code> не в PATH:</p>
 
-<pre><code class="language-powershell">&amp; "$env:LOCALAPPDATA\Python\pythoncore-3.14-64\python.exe" openwrt_deps.py
+<pre><code>&amp; "$env:LOCALAPPDATA\Python\pythoncore-3.14-64\python.exe" openwrt_deps.py
 </code></pre>
 
 <h3>Что делает скрипт</h3>
 
 <ol>
-  <li>Скачивает <code>index.json</code> из 5 репозиториев OpenWrt:
-      <code>base</code>, <code>packages</code>, <code>luci</code>,
-      <code>target_packages</code>, <code>kmods</code>.</li>
+  <li>Скачивает <code>index.json</code> из 5 репозиториев OpenWrt: <code>base</code>, <code>packages</code>, <code>luci</code>, <code>target_packages</code>, <code>kmods</code>.</li>
   <li>Находит в индексах все пакеты из списка <code>PACKAGES</code>.</li>
-  <li>Для отсутствующих в индексах использует <code>FALLBACK_URLS</code>
-      (прямые ссылки на зеркало).</li>
+  <li>Для отсутствующих в индексах использует <code>FALLBACK_URLS</code> (прямые ссылки на зеркало).</li>
   <li>Сохраняет всё в <code>openwrt-packages/</code>.</li>
   <li>Выводит итоговую инструкцию по установке.</li>
 </ol>
 
----
+<hr>
 
-<h2 id="-что-собирается">📦 Что собирается</h2>
+<h2 id="collect">📦 Что собирается</h2>
 
 <table>
 <thead>
-<tr><th>Категория</th><th>Пакеты</th></tr>
+<tr>
+  <th>Категория</th>
+  <th>Пакеты</th>
+</tr>
 </thead>
 <tbody>
 <tr>
   <td><strong>Утилиты модема</strong></td>
-  <td><code>adb</code>, <code>comgt</code>, <code>sms-tool</code>,
-      <code>usb-modeswitch</code>, <code>mbim-utils</code>,
-      <code>qmi-utils</code>, <code>modemmanager</code>,
-      <code>umbim</code>, <code>uqmi</code>, <code>chat</code>,
-      <code>wwan</code></td>
+  <td><code>adb</code>, <code>comgt</code>, <code>sms-tool</code>, <code>usb-modeswitch</code>, <code>mbim-utils</code>, <code>qmi-utils</code>, <code>modemmanager</code>, <code>umbim</code>, <code>uqmi</code>, <code>chat</code>, <code>wwan</code></td>
 </tr>
 <tr>
   <td><strong>LuCI-протоколы</strong></td>
-  <td><code>luci-proto-mbim</code>, <code>luci-proto-qmi</code>,
-      <code>luci-proto-modemmanager</code></td>
+  <td><code>luci-proto-mbim</code>, <code>luci-proto-qmi</code>, <code>luci-proto-modemmanager</code></td>
 </tr>
 <tr>
   <td><strong>Библиотеки</strong></td>
-  <td><code>libcurl4</code>, <code>libnghttp2-14</code>,
-      <code>libusb-1.0-0</code>, <code>libattr</code>, <code>libffi</code>,
-      <code>libexpat</code>, <code>libdbus</code>, <code>dbus</code>,
-      <code>dbus-utils</code>, <code>glib2</code>, <code>libmbim</code>,
-      <code>libqmi</code>, <code>libqrtr-glib</code></td>
+  <td><code>libcurl4</code>, <code>libnghttp2-14</code>, <code>libusb-1.0-0</code>, <code>libattr</code>, <code>libffi</code>, <code>libexpat</code>, <code>libdbus</code>, <code>dbus</code>, <code>dbus-utils</code>, <code>glib2</code>, <code>libmbim</code>, <code>libqmi</code>, <code>libqrtr-glib</code></td>
 </tr>
 <tr>
   <td><strong>Базовые</strong></td>
@@ -154,30 +158,24 @@ python openwrt_deps.py
 </tr>
 <tr>
   <td><strong>Драйверы ядра</strong></td>
-  <td><code>kmod-mii</code>, <code>kmod-usb-wdm</code>,
-      <code>kmod-usb-serial*</code>, <code>kmod-usb-net*</code>,
-      <code>kmod-wwan</code>, <code>kmod-usb-acm</code></td>
+  <td><code>kmod-mii</code>, <code>kmod-usb-wdm</code>, <code>kmod-usb-serial*</code>, <code>kmod-usb-net*</code>, <code>kmod-wwan</code>, <code>kmod-usb-acm</code></td>
 </tr>
 </tbody>
 </table>
 
-<p>Всего <strong>~43 пакета</strong>. Уже установленные на роутере скрипт не
-перезаписывает (помечает «уже есть»).</p>
+<p>Всего <strong>~43 пакета</strong>. Уже установленные на роутере скрипт не перезаписывает (помечает «уже есть»).</p>
 
----
+<hr>
 
-<h2 id="-ручные-пакеты">🔧 Ручные пакеты</h2>
+<h2 id="manual">🔧 Ручные пакеты</h2>
 
-<p>Эти пакеты <strong>не находятся</strong> в официальных репозиториях OpenWrt и
-скачиваются отдельно.</p>
+<p>Эти пакеты <strong>не находятся</strong> в официальных репозиториях OpenWrt и скачиваются отдельно.</p>
 
 <h3>luci-app-5gmodem-4.2.12-r1.apk</h3>
 
-<p>Сторонний пакет с GitHub:
-<a href="https://github.com/fildunsky/luci-app-5gmodem/releases">fildunsky/luci-app-5gmodem</a>.</p>
+<p>Сторонний пакет с GitHub: <a href="https://github.com/fildunsky/luci-app-5gmodem/releases">fildunsky/luci-app-5gmodem</a>.</p>
 
-<p>Скачайте файл и положите его в папку <code>openwrt-packages/</code>
-<strong>перед</strong> копированием на роутер:</p>
+<p>Скачайте файл и положите его в папку <code>openwrt-packages/</code> <strong>перед</strong> копированием на роутер:</p>
 
 <pre><code>openwrt-packages/
 ├── luci-app-5gmodem-4.2.12-r1.apk   ← вручную
@@ -189,37 +187,32 @@ python openwrt_deps.py
 <h3>libatomic1-15.3.0-r5.apk</h3>
 
 <blockquote>
-<p>⚠️ Пакет относится к toolchain. Для платформы <code>filogic</code> в
-официальных репозиториях OpenWrt 25.12.6 он <strong>отсутствует</strong>
-(проверено — 404 на зеркале). На вашем роутере он уже установлен
-(<code>/lib/libatomic.so.1</code> присутствует). Если пропал — скопируйте
-из резервной копии.</p>
+<p>⚠️ Пакет относится к toolchain. Для платформы <code>filogic</code> в официальных репозиториях OpenWrt 25.12.6 он <strong>отсутствует</strong> (проверено — 404 на зеркале). На вашем роутере он уже установлен (<code>/lib/libatomic.so.1</code> присутствует). Если пропал — скопируйте из резервной копии.</p>
 </blockquote>
 
----
+<hr>
 
-<h2 id="-установка-на-роутер">📤 Установка на роутер</h2>
+<h2 id="install">📤 Установка на роутер</h2>
 
 <h3>Шаг 1. Скопировать папку</h3>
 
-<pre><code class="language-powershell">scp -O -r openwrt-packages cudy:/tmp/
+<pre><code>scp -O -r openwrt-packages cudy:/tmp/
 </code></pre>
 
 <blockquote>
-<p>⚠️ Флаг <code>-O</code> (заглавная буква O) <strong>обязателен</strong>:
-встроенный <code>scp</code> в Windows 10/11 по умолчанию использует SFTP,
-а на роутере работает только SCP.</p>
+<p>⚠️ Флаг <code>-O</code> (заглавная буква O) <strong>обязателен</strong>: встроенный <code>scp</code> в Windows 10/11 по умолчанию использует SFTP, а на роутере работает только SCP.</p>
 </blockquote>
 
 <h3>Шаг 2. Подключиться и установить</h3>
 
-<pre><code class="language-sh">ssh cudy
+<pre><code>ssh cudy
 cd /tmp/openwrt-packages
 </code></pre>
 
 <p>Устанавливайте <strong>по одному</strong>, в порядке зависимостей:</p>
 
-<pre><code class="language-sh"># базовые библиотеки
+<pre><code># базовые библиотеки
+apk add --network=no --allow-untrusted ./libatomic1-*.apk    # если ещё нет
 apk add --network=no --allow-untrusted ./libexpat-*.apk
 apk add --network=no --allow-untrusted ./libattr-*.apk
 apk add --network=no --allow-untrusted ./libffi-*.apk
@@ -263,21 +256,24 @@ apk add --network=no --allow-untrusted ./luci-app-5gmodem-*.apk
 
 <h3>Шаг 3. Перезагрузка</h3>
 
-<pre><code class="language-sh">reboot
+<pre><code>reboot
 </code></pre>
 
-<h3>Шаг 4. Проверка</h3>
+<hr>
 
-<pre><code class="language-sh">service modemmanager status
+<h2 id="verify">🔍 Проверка после установки</h2>
+
+<pre><code>service modemmanager status
 mmcli -L
 ls -l /dev/ttyUSB* /dev/cdc-wdm* 2&gt;/dev/null
 </code></pre>
 
-<p>Ожидаемое состояние:</p>
-
 <table>
 <thead>
-<tr><th>Проверка</th><th>Ожидаемый результат</th></tr>
+<tr>
+  <th>Проверка</th>
+  <th>Ожидаемый результат</th>
+</tr>
 </thead>
 <tbody>
 <tr>
@@ -295,70 +291,65 @@ ls -l /dev/ttyUSB* /dev/cdc-wdm* 2&gt;/dev/null
 </tbody>
 </table>
 
----
+<hr>
 
-<h2 id="-важные-особенности">⚠️ Важные особенности</h2>
+<h2 id="notes">⚠️ Важные особенности</h2>
 
 <h3>Порядок установки критичен</h3>
 
-<p><code>apk</code> с флагом <code>--network=no</code> <strong>не умеет разрешать
-зависимости между локальными файлами</strong>. Если установить
-<code>libcurl4</code> до <code>libnghttp2-14</code>, apk выдаст
-<code>unable to select packages: libnghttp2-14 (no such package)</code>.
-Поэтому устанавливайте пакеты в порядке из инструкции.</p>
+<p><code>apk</code> с флагом <code>--network=no</code> <strong>не умеет разрешать зависимости между локальными файлами</strong>. Если установить <code>libcurl4</code> до <code>libnghttp2-14</code>, apk выдаст <code>unable to select packages: libnghttp2-14 (no such package)</code>. Поэтому устанавливайте пакеты в порядке из инструкции.</p>
 
 <h3>Формат index.json</h3>
 
-<p>В OpenWrt 25.12.6 <code>index.json</code> — это <strong>плоский словарь</strong>
-<code>{"имя_пакета": "версия"}</code>, без зависимостей и без имён файлов.
-Скрипт восстанавливает имя файла как <code>{имя}-{версия}.apk</code>.</p>
+<p>В OpenWrt 25.12.6 <code>index.json</code> — это <strong>плоский словарь</strong> <code>{"имя_пакета": "версия"}</code>, без зависимостей и без имён файлов. Скрипт восстанавливает имя файла как <code>{имя}-{версия}.apk</code>.</p>
 
 <h3>Fallback-ссылки</h3>
 
-<p>Для четырёх пакетов (<code>libcurl4</code>, <code>libnghttp2-14</code>,
-<code>libusb-1.0-0</code>, <code>wwan</code>) в <code>index.json</code>
-OpenWrt 25.12.6 для <code>aarch64_cortex-a53</code> их нет (или они лежат
-в нестандартном пути). Скрипт использует прямые ссылки на зеркало
-<code>mirror-03.infra.openwrt.org</code> или
-<code>downloads.openwrt.org</code>.</p>
+<p>Для четырёх пакетов (<code>libcurl4</code>, <code>libnghttp2-14</code>, <code>libusb-1.0-0</code>, <code>wwan</code>) в <code>index.json</code> OpenWrt 25.12.6 для <code>aarch64_cortex-a53</code> их нет (или они лежат в нестандартном пути). Скрипт использует прямые ссылки на зеркало <code>mirror-03.infra.openwrt.org</code> или <code>downloads.openwrt.org</code>.</p>
 
 <h3>libatomic1 не скачивается</h3>
 
-<p>Пакет <code>libatomic1</code> относится к toolchain и для платформы
-<code>filogic</code> в официальных репозиториях отсутствует (проверено —
-404 на зеркале). На роутере он уже установлен вручную. Если скрипт запустить
-на чистом роутере, этот пакет придётся доустановить отдельно.</p>
+<p>Пакет <code>libatomic1</code> относится к toolchain и для платформы <code>filogic</code> в официальных репозиториях отсутствует (проверено — 404 на зеркале). На роутере он уже установлен вручную. Если скрипт запустить на чистом роутере, этот пакет придётся доустановить отдельно.</p>
 
----
+<hr>
 
-<h2 id="-структура-проекта">🗂️ Структура проекта</h2>
+<h2 id="tree">🗂️ Структура проекта</h2>
 
-<pre><code>CudyFlasher_v1.0/
-├── openwrt_deps.py          ← этот скрипт
+<pre><code>OpenWrt-Offline-Package-Collector-Cudy-WBR3000UAX/
+├── openwrt_deps.ps1         ← PowerShell-версия (рекомендуется)
+├── openwrt_deps.py          ← Python-версия
 ├── README.md                ← этот файл
-├── openwrt-packages/        ← результат работы
-│   ├── luci-app-5gmodem-4.2.12-r1.apk   (вручную)
-│   ├── adb-5.0.2~6fe92d1a-r5.apk
-│   ├── comgt-0.32-r37.apk
-│   └── ...
+├── LICENSE                  ← MIT
 ├── toUSB/                   ← предыдущие ручные сборки
-├── backups/                 ← бэкапы CudyFlasher
-├── logs/                    ← логи CudyFlasher
-└── CudyFlasher.exe          ← утилита прошивки
+└── openwrt-packages/        ← результат работы (создаётся скриптом)
+    ├── luci-app-5gmodem-4.2.12-r1.apk   (вручную)
+    ├── adb-5.0.2~6fe92d1a-r5.apk
+    ├── comgt-0.32-r37.apk
+    └── ...
 </code></pre>
 
----
+<p>Локальная папка с <code>CudyFlasher_v1.0</code> остаётся без изменений:</p>
 
-<h2 id="-troubleshooting">🛠️ Troubleshooting</h2>
+<pre><code>C:\Users\User\Downloads\CudyFlasher_v1.0\
+├── openwrt_deps.py
+├── README.md
+├── openwrt-packages/
+├── toUSB/
+├── backups/
+├── logs/
+└── CudyFlasher.exe
+</code></pre>
+
+<hr>
+
+<h2 id="trouble">🛠️ Troubleshooting</h2>
 
 <h3>НЕ НАЙДЕН для какого-то пакета</h3>
 
 <p>Скрипт выведет список проблемных пакетов. Возможные причины:</p>
 
 <ol>
-  <li><strong>Пакет отсутствует в индексах для вашей архитектуры</strong> —
-      проверьте, есть ли он на
-      <a href="https://downloads.openwrt.org/releases/25.12.6/packages/aarch64_cortex-a53/">downloads.openwrt.org</a>.</li>
+  <li><strong>Пакет отсутствует в индексах для вашей архитектуры</strong> — проверьте, есть ли он на <a href="https://downloads.openwrt.org/releases/25.12.6/packages/aarch64_cortex-a53/">downloads.openwrt.org</a>.</li>
   <li><strong>Опечатка в имени</strong> — сверьтесь со списком пакетов.</li>
   <li><strong>Пакет переименован</strong> — найдите актуальное имя в индексе.</li>
 </ol>
@@ -367,25 +358,32 @@ OpenWrt 25.12.6 для <code>aarch64_cortex-a53</code> их нет (или он�
 
 <p>Скорее всего, проблема с сетью или SSL-сертификатами. Проверьте:</p>
 
-<pre><code class="language-bash">curl -I https://downloads.openwrt.org/releases/25.12.6/
+<pre><code>curl.exe -I https://downloads.openwrt.org/releases/25.12.6/
 </code></pre>
 
 <p>Если <code>curl</code> не работает — проверьте прокси, VPN, DNS.</p>
 
 <h3>apk add на роутере не проходит</h3>
 
-<p>Скопируйте <strong>точное имя</strong> недостающего пакета из ошибки
-(<code>missing dependency: libfoo</code>) и добавьте его в
-<code>PACKAGES</code> в скрипте. Затем перезапустите скрипт — он докачает
-только новое.</p>
+<p>Скопируйте <strong>точное имя</strong> недостающего пакета из ошибки (<code>missing dependency: libfoo</code>) и добавьте его в <code>PACKAGES</code> в скрипте. Затем перезапустите скрипт — он докачает только новое.</p>
 
----
+<h3>PowerShell ругается на политику выполнения</h3>
 
-<h2 id="-полезные-ссылки">📚 Полезные ссылки</h2>
+<p>Используйте запуск с обходом политики:</p>
+
+<pre><code>powershell -ExecutionPolicy Bypass -File .\openwrt_deps.ps1
+</code></pre>
+
+<hr>
+
+<h2 id="links">📚 Полезные ссылки</h2>
 
 <table>
 <thead>
-<tr><th>Ресурс</th><th>Ссылка</th></tr>
+<tr>
+  <th>Ресурс</th>
+  <th>Ссылка</th>
+</tr>
 </thead>
 <tbody>
 <tr>
@@ -415,12 +413,11 @@ OpenWrt 25.12.6 для <code>aarch64_cortex-a53</code> их нет (или он�
 </tbody>
 </table>
 
----
+<hr>
 
-<h2 id="-лицензия">📄 Лицензия</h2>
+<h2 id="license">📄 Лицензия</h2>
 
-<p><strong>MIT</strong>. Делайте что хотите, но ответственность за работу
-роутера — на вас.</p>
+<p><strong>MIT</strong>. Делайте что хотите, но ответственность за работу роутера — на вас.</p>
 
 <hr>
 
